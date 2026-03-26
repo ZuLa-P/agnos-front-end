@@ -4,15 +4,14 @@ import { useEffect, useState, useMemo, useCallback } from "react";
 import { supabase } from "@/lib/supabase";
 import type { PatientSession } from "@/modules/staff/interface/session";
 
-const IDLE_THRESHOLD = 30_000;       
-const DELETE_THRESHOLD = 10 * 60_000; 
+const IDLE_THRESHOLD = 30_000;
+const DELETE_THRESHOLD = 10 * 60_000;
 
 export function useStaffSessions() {
   const [sessions, setSessions] = useState<PatientSession[]>([]);
   const [loading, setLoading] = useState(true);
   const [connected, setConnected] = useState(false);
 
-  // Compute idle status client-side based on last_updated
   const withIdleStatus = useCallback((list: PatientSession[]): PatientSession[] => {
     const now = Date.now();
     return list.map((s) => {
@@ -26,7 +25,6 @@ export function useStaffSessions() {
     });
   }, []);
 
-  // Fetch all sessions initially
   useEffect(() => {
     const fetchSessions = async () => {
       const { data, error } = await supabase
@@ -42,7 +40,6 @@ export function useStaffSessions() {
 
     fetchSessions();
 
-    // Subscribe to realtime changes on the sessions table
     const channel = supabase
       .channel("sessions-realtime")
       .on(
@@ -82,11 +79,9 @@ export function useStaffSessions() {
         setConnected(status === "SUBSCRIBED");
       });
 
-    // Periodically recompute idle status + delete stale sessions
     const idleInterval = setInterval(async () => {
       const now = Date.now();
 
-      // Find non-submitted sessions older than DELETE_THRESHOLD
       setSessions((prev) => {
         const toDelete = prev.filter(
           (s) =>
@@ -95,7 +90,8 @@ export function useStaffSessions() {
         );
 
         if (toDelete.length > 0) {
-          // Delete from Supabase (fire-and-forget)
+          
+          
           supabase
             .from("sessions")
             .delete()
@@ -107,7 +103,6 @@ export function useStaffSessions() {
               console.log(`[staff] auto-deleted ${toDelete.length} stale session(s)`);
             });
 
-          // Remove from local state immediately
           return withIdleStatus(
             prev.filter((s) => !toDelete.some((d) => d.session_id === s.session_id))
           );
@@ -123,7 +118,6 @@ export function useStaffSessions() {
     };
   }, [withIdleStatus]);
 
-  // Computed counts
   const counts = useMemo(() => {
     const active = sessions.filter((s) => s.status === "filling").length;
     const submitted = sessions.filter((s) => s.status === "submitted").length;

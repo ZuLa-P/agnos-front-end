@@ -14,7 +14,6 @@ export function useRealtimeSync({ sessionId }: UseRealtimeSyncOptions) {
   const lastPayload = useRef<string>("");
   const registered = useRef(false);
 
-  // Register session on mount, delete on unmount (if not submitted)
   useEffect(() => {
     const register = async () => {
       if (registered.current) return;
@@ -31,7 +30,6 @@ export function useRealtimeSync({ sessionId }: UseRealtimeSyncOptions) {
 
     register();
 
-    // Cleanup: delete session if not submitted
     const cleanup = async () => {
       const { data } = await supabase
         .from("sessions")
@@ -49,10 +47,8 @@ export function useRealtimeSync({ sessionId }: UseRealtimeSyncOptions) {
     return () => {
       cleanup();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Push partial form data (deduped)
   const pushUpdate = useCallback(
     async (formData: Partial<PatientSchemaType>) => {
       const payload = JSON.stringify(formData);
@@ -76,7 +72,6 @@ export function useRealtimeSync({ sessionId }: UseRealtimeSyncOptions) {
     [sessionId]
   );
 
-  // Mark as submitted
   const markSubmitted = useCallback(
     async (data: PatientSchemaType) => {
       setIsSyncing(true);
