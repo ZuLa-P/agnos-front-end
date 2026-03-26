@@ -38,4 +38,7 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# session data (file-based DB)
+/data/sessions.json
 next-env.d.ts

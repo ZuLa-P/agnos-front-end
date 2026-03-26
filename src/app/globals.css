@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6fffd;
+  --foreground: #000000;
+  --primary: #64C09F;
+  --secondary: #195B42;
+  --accent: #1a1b1b;
+  --light: #91D4B2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-light: var(--light);
+
+  /* Brand palette (derived from primary #64C09F) */
+  --color-brand-50: #eef9f4;
+  --color-brand-100: #d4f0e5;
+  --color-brand-200: #a8e3ca;
+  --color-brand-400: #7dcfac;
+  --color-brand-500: #64C09F;
+  --color-brand-600: #4aab88;
+  --color-brand-700: #195B42;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background) !important;
+  color: var(--foreground) !important;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ── Custom component classes ─────────────────────────── */
+
+.section-heading {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-brand-700);
+  margin-bottom: 0.75rem;
+}
+
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #374151; /* gray-700 */
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 0.5rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-input:focus {
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 2px var(--color-brand-100);
+}
+
+.form-input.error {
+  border-color: #ed7171; /* red-500 */
+}
+
+.form-input.filled {
+  border-color: var(--color-brand-200);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--color-brand-500);
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brand-600);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Date input styling ───────────────────────────────── */
+
+input[type="date"] {
+  color-scheme: light;
+  position: relative;
+}
+
+/* Placeholder text when empty */
+input[type="date"]:not([value]):not(:focus)::before,
+input[type="date"][value=""]:not(:focus)::before {
+  content: attr(placeholder);
+  position: absolute;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+/* Calendar icon color */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+  filter: invert(48%) sepia(60%) saturate(400%) hue-rotate(115deg);
+  transition: opacity 0.15s;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Inner date parts */
+input[type="date"]::-webkit-datetime-edit {
+  color: #374151;
+}
+
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+input[type="date"]::-webkit-datetime-edit-text {
+  color: #9ca3af;
+  padding: 0 2px;
+}
+
+input[type="date"]::-webkit-datetime-edit-year-field,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field {
+  border-radius: 3px;
+  padding: 1px 2px;
+}
+
+input[type="date"]::-webkit-datetime-edit-year-field:focus,
+input[type="date"]::-webkit-datetime-edit-month-field:focus,
+input[type="date"]::-webkit-datetime-edit-day-field:focus {
+  background-color: var(--color-brand-500);
+  color: white;
+  outline: none;
+}
+
+/* ── Custom react-datepicker ──────────────────────────── */
+
+.datepicker-wrapper {
+  width: 100%;
+}
+
+.dp-calendar {
+  font-family: inherit;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.dp-calendar .react-datepicker__header {
+  background: var(--color-brand-500);
+  border-bottom: none;
+  border-radius: 0.5rem 0.5rem 0 0;
+  padding: 0.6rem 0.5rem 0.4rem;
+}
+
+.dp-calendar .react-datepicker__current-month {
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: none; /* hidden — using dropdowns instead */
+}
+
+.dp-calendar .react-datepicker__month-dropdown-container,
+.dp-calendar .react-datepicker__year-dropdown-container {
+  margin: 0 4px;
+}
+
+.dp-calendar .react-datepicker__month-select,
+.dp-calendar .react-datepicker__year-select {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 0.35rem;
+  padding: 2px 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.dp-calendar .react-datepicker__month-select option,
+.dp-calendar .react-datepicker__year-select option {
+  color: #111;
+  background: #fff;
+}
+
+.dp-calendar .react-datepicker__day-names {
+  margin-top: 4px;
+}
+
+.dp-calendar .react-datepicker__day-name {
+  color: rgba(255,255,255,0.8);
+  font-weight: 600;
+  font-size: 0.72rem;
+  width: 2rem;
+  line-height: 2rem;
+}
+
+.dp-calendar .react-datepicker__navigation {
+  top: 10px;
+}
+
+.dp-calendar .react-datepicker__navigation-icon::before {
+  border-color: white;
+}
+
+.dp-calendar .react-datepicker__day {
+  width: 2rem;
+  line-height: 2rem;
+  border-radius: 0.4rem;
+  color: #374151;
+  transition: background 0.1s;
+}
+
+.dp-calendar .react-datepicker__day:hover {
+  background: var(--color-brand-100);
+  color: var(--color-brand-700);
+}
+
+.dp-calendar .react-datepicker__day--selected {
+  background: var(--color-brand-500) !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.dp-calendar .react-datepicker__day--today {
+  border: 1.5px solid var(--color-brand-400);
+  font-weight: 600;
+  background: transparent;
+  color: var(--color-brand-700);
+}
+
+.dp-calendar .react-datepicker__day--outside-month {
+  color: #d1d5db;
+}
+
+.dp-calendar .react-datepicker__day--disabled {
+  color: #d1d5db;
+  cursor: not-allowed;
+}
+
+.dp-calendar .react-datepicker__triangle {
+  display: none;
+}
